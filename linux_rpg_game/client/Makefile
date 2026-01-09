@@ -1,0 +1,28 @@
+CC = gcc
+CXX = g++
+CFLAGS = -Wall -Wextra -g -Iinclude -I../common/include -Wno-multichar
+LDFLAGS = -lpthread -lcurses
+
+# 源文件
+SRCS = src/main.c src/client.c src/ui.c
+
+# 目标文件
+OBJS = $(SRCS:.c=.o)
+
+# 可执行文件
+TARGET = bin/client
+
+.PHONY: all clean
+
+all: $(TARGET)
+
+$(TARGET): $(OBJS)
+	@mkdir -p bin
+	$(CC) $(OBJS) -o $@ $(LDFLAGS)
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -f $(OBJS) $(TARGET)
+	rm -rf bin
